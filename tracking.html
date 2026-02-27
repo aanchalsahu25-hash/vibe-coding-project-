@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Tracking | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Leaflet for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map {
+            width: 100%;
+            height: 600px;
+            border-radius: 40px;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: var(--nav-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            width: 320px;
+            z-index: 100;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <a href="report.html" data-t="btn_report">Report Waste</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-up" style="padding-top: 140px; padding-bottom: 80px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem;">
+            <div>
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;">City <span
+                        style="color: var(--primary);">Heatmap</span></h1>
+                <p style="color: var(--text-muted);">Real-time waste density monitoring and fleet deployment.</p>
+            </div>
+            <div class="btn btn-outline" style="border-radius: 12px; height: 50px;">
+                <i class="fas fa-satellite"></i> Live Data Feed
+            </div>
+        </div>
+
+        <div style="position: relative;">
+            <div class="map-overlay">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Fleet Status</h3>
+
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong>Van 01 (Market)</strong>
+                        <span id="van-status-text" style="color: var(--primary); font-family: monospace;">On Way</span>
+                    </div>
+                    <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 4px;">
+                        <div id="van-progress-bar"
+                            style="width: 78%; height: 100%; background: var(--primary); border-radius: 4px; transition: 1s ease;">
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; color: var(--secondary);">Map Legend</h3>
+                <div class="legend-item">
+                    <div class="dot" style="background: #ef4444;"></div> High Density (Dirty)
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #f1c40f;"></div> Moderate (Processing)
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #2dd4bf;"></div> Clean Zone (Safe)
+                </div>
+            </div>
+
+            <div id="map"></div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize Map with high clarity Light Theme (Voyager)
+        const map = L.map('map', {
+            zoomControl: false // Move zoom control for cleaner UI
+        }).setView([18.9894, 81.3344], 14);
+
+        L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+        // Professional high-clarity tiles
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Fix for rendering issues in some browsers
+        setTimeout(() => { map.invalidateSize(); }, 500);
+
+        // Simulated Static Heatmap Points (Clearer visualization)
+        const staticData = [
+            { loc: [18.991, 81.332], level: "high", msg: "Market Cluster" },
+            { loc: [18.985, 81.330], level: "high", msg: "Bus Stand Area" }
+        ];
+
+        staticData.forEach(p => {
+            const circle = L.circle(p.loc, {
+                color: '#ef4444',
+                fillColor: '#ef4444',
+                fillOpacity: 0.15,
+                weight: 1,
+                radius: 300
+            }).addTo(map);
+        });
+
+        // Add Real Dynamic Reports from Firebase/Local
+        async function loadLiveMarkers() {
+            if (!window.AppDB) return;
+            const reports = await AppDB.getReports();
+
+            reports.forEach(r => {
+                if (r.location && r.location.includes(',')) {
+                    const coords = r.location.split(',').map(c => parseFloat(c));
+                    if (!isNaN(coords[0]) && !isNaN(coords[1])) {
+                        const markerColor = r.status === 'Resolved' ? '#10b981' : '#f59e0b';
+
+                        // Using CircleMarkers for high-performance and clarity
+                        L.circleMarker(coords, {
+                            radius: 10,
+                            fillColor: markerColor,
+                            color: "#fff",
+                            weight: 3,
+                            opacity: 1,
+                            fillOpacity: 0.9
+                        }).addTo(map).bindPopup(`
+                            <div style="font-family: 'Outfit', sans-serif;">
+                                <strong style="color: ${markerColor}">${r.type} Waste</strong><br>
+                                <span style="font-size: 0.8rem;">Status: ${r.status}</span>
+                            </div>
+                        `);
+                    }
+                }
+            });
+        }
+
+        // --- Simulated Live Fleet Feature ---
+        const vanIcon = L.divIcon({
+            html: '<i class="fas fa-truck-pickup" style="color: #38bdf8; font-size: 20px; text-shadow: 0 0 10px rgba(56,189,248,0.5);"></i>',
+            className: 'van-icon',
+            iconSize: [20, 20]
+        });
+
+        // Van starting position (near Geedam Bus Stand)
+        let vanLat = 18.985;
+        let vanLng = 81.330;
+        const vanMarker = L.marker([vanLat, vanLng], { icon: vanIcon }).addTo(map).bindPopup("<b>Collector Van 01</b><br>Collector: Rajesh Kumar");
+
+        // Simple loop to simulate movement
+        setInterval(() => {
+            vanLat += 0.0001; // Moving slowly north
+            vanLng += 0.00005;
+            vanMarker.setLatLng([vanLat, vanLng]);
+
+            // Update the UI overlay dynamically
+            const prog = document.querySelector('.map-overlay .btn-outline') || { innerText: "" };
+            document.getElementById('van-status-text').innerText = "Moving to Ward 2";
+            document.getElementById('van-progress-bar').style.width = (Math.random() * 20 + 70) + "%";
+        }, 3000);
+
+        loadLiveMarkers();
+    </script>
+</body>
+
+</html>

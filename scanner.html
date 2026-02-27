@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Waste Scanner | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .scanner-window {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            background: var(--bg-gradient);
+            margin: 0 auto;
+            border-radius: 40px;
+            border: 2px solid var(--glass-border);
+            overflow: hidden;
+            box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.6);
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--primary), transparent);
+            box-shadow: 0 0 20px var(--primary);
+            animation: scan 3s infinite linear;
+            display: none;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+            }
+
+            50% {
+                top: 100%;
+            }
+
+            100% {
+                top: 0;
+            }
+        }
+
+        .shutter {
+            position: absolute;
+            inset: 0;
+            background: rgba(12, 26, 50, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-up" style="padding-top: 140px; text-align: center; padding-bottom: 100px;">
+        <h1 style="font-size: 3rem; margin-bottom: 1rem;">Neural <span style="color: var(--primary);">Scanner</span>
+        </h1>
+        <p style="color: var(--text-muted); margin-bottom: 4rem;">Identify recyclables instantly using AI waste
+            classification.</p>
+
+        <div class="scanner-window" id="scanner">
+            <div class="scan-line" id="line"></div>
+            <div class="shutter" id="shutter">
+                <button class="btn btn-primary" onclick="startScan()"
+                    style="padding: 1.5rem 3rem; font-size: 1.1rem; border-radius: 20px;">
+                    <i class="fas fa-camera"></i> Initialize Camera
+                </button>
+            </div>
+
+            <!-- Result Overlay -->
+            <div id="result-box"
+                style="position: absolute; bottom: 30px; left: 30px; right: 30px; background: var(--nav-bg); padding: 1.5rem; border-radius: 20px; border: 1px solid var(--primary); display: none; z-index: 30; text-align: left; animation: fadeInUp 0.5s forwards;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <h3 style="color: var(--primary);">Detected</h3>
+                    <span id="confidence"
+                        style="background: rgba(56, 189, 248, 0.1); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-weight: 700;">94%
+                        Match</span>
+                </div>
+                <h4 id="waste-type" style="font-size: 1.5rem; margin-bottom: 5px;">Plastic Bottle (PET)</h4>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Recyclable: Yes | Value: â‚¹1.5 - â‚¹2.0/unit</p>
+                <div style="margin-top: 1.5rem; display: flex; gap: 10px;">
+                    <button class="btn btn-primary" style="flex: 1; height: 45px; font-size: 0.9rem;"
+                        onclick="location.href='marketplace.html'">Sell to Dealer</button>
+                    <button class="btn btn-outline" style="flex: 1; height: 45px; font-size: 0.9rem;"
+                        onclick="resetScanner()">Retake</button>
+                </div>
+            </div>
+
+            <!-- Fake Camera View -->
+            <div
+                style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0.3;">
+                <i class="fas fa-microchip" style="font-size: 10rem; color: var(--primary);"></i>
+            </div>
+        </div>
+
+        <div
+            style="margin-top: 4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <div class="card" style="padding: 1.5rem;">
+                <i class="fas fa-flask" style="font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h4 style="font-size: 0.9rem;">Neural Model v4.2</h4>
+            </div>
+            <div class="card" style="padding: 1.5rem;">
+                <i class="fas fa-bolt" style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                <h4 style="font-size: 0.9rem;">Edge Computing</h4>
+            </div>
+            <div class="card" style="padding: 1.5rem;">
+                <i class="fas fa-shield-halved"
+                    style="font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h4 style="font-size: 0.9rem;">Verified Results</h4>
+            </div>
+        </div>
+    </main>
+
+        <script>
+        // Dev: disable SW on localhost
+        if ('serviceWorker' in navigator && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.getRegistrations().then((registrations) => {
+                registrations.forEach((registration) => registration.unregister());
+            });
+            if ('caches' in window) {
+                caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+    <script>
+        function startScan() {
+            document.getElementById('shutter').style.transform = 'translateY(-100%)';
+            document.getElementById('line').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('line').style.display = 'none';
+                showResult();
+            }, 3000);
+        }
+
+        function showResult() {
+            const types = [
+                { name: "Plastic Bottle (PET)", conf: "98%", val: "â‚¹1.5 - â‚¹2.0/unit" },
+                { name: "Aluminum Can", conf: "94%", val: "â‚¹2.5/unit" },
+                { name: "Cardboard Box", conf: "89%", val: "â‚¹5/kg" }
+            ];
+            const res = types[Math.floor(Math.random() * types.length)];
+
+            document.getElementById('waste-type').innerText = res.name;
+            document.getElementById('confidence').innerText = res.conf + " Match";
+            document.getElementById('result-box').style.display = 'block';
+        }
+
+        function resetScanner() {
+            document.getElementById('result-box').style.display = 'none';
+            document.getElementById('shutter').style.transform = 'translateY(0)';
+        }
+    </script>
+</body>
+
+</html>
+
+

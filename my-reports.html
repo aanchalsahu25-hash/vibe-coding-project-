@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .comparison-img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .comparison-label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <a href="report.html">New Report</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-up" style="padding-top: 140px; padding-bottom: 100px;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Track <span style="color: var(--primary);">Impact</span>
+            </h1>
+            <p style="color: var(--text-muted);">Monitor your contributions to the city's cleanliness in real-time.</p>
+        </div>
+
+        <div id="user-reports-list" class="report-grid">
+            <!-- Dynamic Content -->
+        </div>
+
+        <div id="no-reports" style="display: none; text-align: center; padding: 4rem;">
+            <i class="fas fa-folder-open" style="font-size: 4rem; color: var(--glass-border); margin-bottom: 2rem;"></i>
+            <h3 style="color: var(--text-muted);">No reports found</h3>
+            <p style="margin-top: 1rem; color: var(--text-muted);">Your contributions will appear here once you submit a
+                report.</p>
+            <a href="report.html" class="btn btn-primary" style="margin-top: 2rem;">Submit First Report</a>
+        </div>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            // Using AppDB to fetch real data
+            const reports = await AppDB.getReports();
+            const list = document.getElementById("user-reports-list");
+            const empty = document.getElementById("no-reports");
+
+            if (!reports || reports.length === 0) {
+                empty.style.display = "block";
+                return;
+            }
+
+            reports.slice().reverse().forEach(report => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.style.padding = "1.5rem";
+
+                let statusColor = "#f1c40f"; // Working
+                if (report.status === "Resolved") statusColor = "var(--secondary)";
+                if (report.status === "Rejected") statusColor = "#ef4444";
+
+                const beforeAfter = report.afterImage ? `
+                    <div class="comparison">
+                        <div>
+                            <div class="comparison-label">Before</div>
+                            <img src="${report.image}" class="comparison-img">
+                        </div>
+                        <div>
+                            <div class="comparison-label">After (Admin)</div>
+                            <img src="${report.afterImage}" class="comparison-img">
+                        </div>
+                    </div>
+                ` : `
+                    <div style="margin-top: 1rem;">
+                        <div class="comparison-label">Proof Submitted</div>
+                        <img src="${report.image}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--glass-border);">
+                    </div>
+                `;
+
+                const adminUpdate = report.resolutionNote
+                    ? `<div style="margin-top: 0.9rem; background: rgba(45,212,191,0.08); border:1px solid rgba(45,212,191,0.3); border-radius:10px; padding:0.75rem; font-size:0.82rem; color:var(--text);"><i class="fas fa-comment-dots" style="color: var(--secondary);"></i> ${report.resolutionNote}</div>`
+                    : `<div style="margin-top: 0.9rem; background: rgba(148,163,184,0.1); border:1px solid var(--glass-border); border-radius:10px; padding:0.75rem; font-size:0.8rem; color:var(--text-muted);">Status update pending from municipal team.</div>`;
+
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div>
+                            <h3 style="margin-bottom: 5px; font-size: 1.1rem;">${report.type} Waste</h3>
+                            <p style="color: var(--text-muted); font-size: 0.8rem;"><i class="fas fa-location-dot"></i> ${report.ward || 'Central District'}</p>
+                            ${report.nearestAddress ? `<p style="color: var(--text-muted); font-size: 0.72rem; margin-top: 4px;">Nearest: ${report.nearestAddress}</p>` : ""}
+                            <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 4px;">Area: ${report.area || 'N/A'} | Para: ${report.microArea || 'N/A'}</p>
+                            ${report.landmarkNote ? `<p style="color: var(--primary); font-size:0.76rem; margin-top:4px;"><i class="fas fa-location-crosshairs"></i> ${report.landmarkNote}</p>` : ""}
+                        </div>
+                        <div class="status-pill" style="background: ${statusColor}1A; color: ${statusColor}; border: 1px solid ${statusColor}4D;">${report.status}</div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; height: 45px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">${report.description}</p>
+                    ${beforeAfter}
+                    ${adminUpdate}
+                    <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                        <small style="color: var(--text-muted); font-size: 0.7rem;">Ticket ID: #CC-${report.id.toString().slice(-4)}</small>
+                        <small style="color: var(--text-muted); font-size: 0.7rem;">${report.date}</small>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        });
+    </script>
+</body>
+
+</html>
+

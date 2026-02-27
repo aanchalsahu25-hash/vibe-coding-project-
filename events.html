@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Events | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <a href="leaderboard.html" data-t="nav_rankings">Rankings</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container animate-up" style="padding-top: 140px; text-align: center; margin-bottom: 5rem;">
+        <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;" data-t="events_title">Citizen Impact
+        </h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;" data-t="events_subtitle">Join local NGOs
+            and volunteers in making
+            your city a greener paradise. Earn karma points for every hour you contribute.</p>
+    </header>
+
+    <main class="container">
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; padding-bottom: 100px;">
+            <!-- Event 1 -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div
+                    style="height: 200px; width: 100%; background: url('https://images.unsplash.com/photo-1595273670150-db0a3d39074f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; position: relative;">
+                    <div
+                        style="position: absolute; bottom: 15px; left: 15px; background: var(--primary); color: #0c1a32; padding: 5px 15px; border-radius: 8px; font-weight: 800; font-size: 0.8rem;">
+                        THIS SUNDAY</div>
+                </div>
+                <div style="padding: 1.8rem;">
+                    <h3 style="margin-bottom: 10px;" data-t="event1_title">Indravati Riverbank Cleanup</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;"
+                        data-t="event1_desc">
+                        Join the 'Bastar Green Mission' to remove plastic debris from the river banks. Equipment
+                        provided.</p>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 8px; color: var(--primary);">
+                            <i class="fas fa-clock"></i>
+                            <span style="font-size: 0.85rem; font-weight: 600;">07:00 AM</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; color: var(--secondary);">
+                            <i class="fas fa-star"></i>
+                            <span style="font-size: 0.85rem; font-weight: 600;">+200 Karma</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary event-register-btn" style="width: 100%;"
+                        data-event-id="indravati_cleanup" data-points="200" data-t="event_register"
+                        onclick="registerEvent(this)">Register for Event</button>
+                </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div
+                    style="height: 200px; width: 100%; background: url('https://images.unsplash.com/photo-1542601906990-b4d3fb773b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80') center/cover; position: relative;">
+                    <div
+                        style="position: absolute; bottom: 15px; left: 15px; background: var(--secondary); color: #0c1a32; padding: 5px 15px; border-radius: 8px; font-weight: 800; font-size: 0.8rem;">
+                        MARCH 15</div>
+                </div>
+                <div style="padding: 1.8rem;">
+                    <h3 style="margin-bottom: 10px;" data-t="event2_title">Urban Plantation Drive</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;"
+                        data-t="event2_desc">
+                        Help us plant 500 indigenous trees across Ward 4 and 5. Families and school groups welcome.</p>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 8px; color: var(--primary);">
+                            <i class="fas fa-clock"></i>
+                            <span style="font-size: 0.85rem; font-weight: 600;">08:30 AM</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px; color: var(--secondary);">
+                            <i class="fas fa-star"></i>
+                            <span style="font-size: 0.85rem; font-weight: 600;">+150 Karma</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary event-register-btn" style="width: 100%;"
+                        data-event-id="plantation_drive" data-points="150" data-t="event_register"
+                        onclick="registerEvent(this)">Register for Event</button>
+                </div>
+            </div>
+
+            <!-- Event 3 (CTA) -->
+            <div class="card"
+                style="border: 2px dashed var(--glass-border); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.5rem; padding: 3rem;">
+                <div
+                    style="width: 80px; height: 80px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-bullhorn" style="font-size: 2rem; color: var(--primary);"></i>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 1rem;" data-t="event_cta_title">Are you an NGO?</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;" data-t="event_cta_desc">Post your events and
+                        recruit local volunteers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Dev: disable SW on localhost
+        if ('serviceWorker' in navigator && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.getRegistrations().then((registrations) => {
+                registrations.forEach((registration) => registration.unregister());
+            });
+            if ('caches' in window) {
+                caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+    <script>
+        function registerEvent(btn) {
+            const eventId = btn.getAttribute('data-event-id');
+            const points = parseInt(btn.getAttribute('data-points'));
+
+            if (AppDB.registerForEvent(eventId, points)) {
+                btn.innerText = "Registered ✓";
+                btn.classList.add('btn-outline');
+                btn.classList.remove('btn-primary');
+                btn.disabled = true;
+                showNotification("Registered!", `You earned ${points} karma points.`);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const registered = JSON.parse(localStorage.getItem('registered_events') || '[]');
+            document.querySelectorAll('.event-register-btn').forEach(btn => {
+                if (registered.includes(btn.getAttribute('data-event-id'))) {
+                    btn.innerText = "Registered ✓";
+                    btn.classList.add('btn-outline');
+                    btn.classList.remove('btn-primary');
+                    btn.disabled = true;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

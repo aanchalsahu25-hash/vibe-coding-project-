@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dust-Road Voting | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-up" style="padding-top: 140px; padding-bottom: 100px;">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Dust-Road <span
+                    style="color: var(--primary);">Voting</span></h1>
+            <p style="color: var(--text-muted);">Vote for streets that need immediate cleaning or water spraying to
+                reduce dust pollution.</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="card"
+                style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; padding: 2rem;">
+                <div>
+                    <h3 style="margin-bottom: 0.5rem;">Main Market Road</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;"><i class="fas fa-location-dot"></i> Ward 1 |
+                        Near Weekly Market</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">124
+                        Votes</div>
+                    <button class="btn btn-primary" onclick="vote(this)"
+                        style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Vote Now</button>
+                </div>
+            </div>
+
+            <div class="card"
+                style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; padding: 2rem;">
+                <div>
+                    <h3 style="margin-bottom: 0.5rem;">Hospital Road Extension</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;"><i class="fas fa-location-dot"></i> Ward 3 |
+                        Road Construction Site</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">89
+                        Votes</div>
+                    <button class="btn btn-primary" onclick="vote(this)"
+                        style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Vote Now</button>
+                </div>
+            </div>
+
+            <div class="card"
+                style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; padding: 2rem;">
+                <div>
+                    <h3 style="margin-bottom: 0.5rem;">Railway Crossing Road</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;"><i class="fas fa-location-dot"></i> Ward 5 |
+                        High Traffic Area</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.5rem;">56
+                        Votes</div>
+                    <button class="btn btn-primary" onclick="vote(this)"
+                        style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Vote Now</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 4rem; text-align: center;">
+                <p style="margin-bottom: 1.5rem;">Street not listed? Nominate it for voting.</p>
+                <button class="btn btn-outline" style="border-radius: 12px;">Nominate New Street</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Dev: disable SW on localhost
+        if ('serviceWorker' in navigator && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.getRegistrations().then((registrations) => {
+                registrations.forEach((registration) => registration.unregister());
+            });
+            if ('caches' in window) {
+                caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+    <script>
+        function vote(btn) {
+            const voteDisplay = btn.previousElementSibling;
+            let currentVotes = parseInt(voteDisplay.innerText);
+            voteDisplay.innerText = (currentVotes + 1) + ' Votes';
+            btn.innerText = 'Voted!';
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.style.cursor = 'default';
+
+            if (typeof showNotification === 'function') {
+                showNotification("Vote Counted!", "Thank you for participating in urban maintenance.");
+            }
+        }
+    </script>
+</body>
+
+</html>

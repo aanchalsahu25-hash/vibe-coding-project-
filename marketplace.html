@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recycle Marketplace | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <a href="report.html">Report Waste</a>
+                <a href="leaderboard.html">Rankings</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-up" style="padding-top: 140px; padding-bottom: 100px;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">Recycle <span
+                    style="color: var(--primary);">Market</span></h1>
+            <p style="color: var(--text-muted);">Turn your dry waste into value. Connect with verified scrap dealers
+                across the city.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <!-- Dealer 1 -->
+            <div class="card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                    <div>
+                        <h3 style="margin-bottom: 5px; font-size: 1.2rem;">Bastar Scrap Traders</h3>
+                        <p
+                            style="color: var(--primary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                            Verified Partner</p>
+                    </div>
+                    <div
+                        style="background: rgba(45, 212, 191, 0.1); color: var(--secondary); padding: 6px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700;">
+                        Open Now</div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+                        <span style="color: var(--text-muted);">Plastic (PET)</span>
+                        <span style="font-weight: 700; color: var(--text);">₹12/kg</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+                        <span style="color: var(--text-muted);">Iron / Metal</span>
+                        <span style="font-weight: 700; color: var(--text);">₹32/kg</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                        <span style="color: var(--text-muted);">Cardboard</span>
+                        <span style="font-weight: 700; color: var(--text);">₹8/kg</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" style="flex: 2; height: 45px; font-size: 0.9rem;"><i
+                            class="fas fa-phone"></i> Call</button>
+                    <button class="btn btn-outline" style="flex: 1; height: 45px;"><i
+                            class="fas fa-map-location-dot"></i></button>
+                </div>
+            </div>
+
+            <!-- Dealer 2 -->
+            <div class="card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                    <div>
+                        <h3 style="margin-bottom: 5px; font-size: 1.2rem;">City Eco-Recyclers</h3>
+                        <p
+                            style="color: var(--primary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                            NGO Supported</p>
+                    </div>
+                    <div
+                        style="background: rgba(251, 191, 36, 0.1); color: var(--accent); padding: 6px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700;">
+                        Closing Soon</div>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+                        <span style="color: var(--text-muted);">News-Paper</span>
+                        <span style="font-weight: 700; color: var(--text);">₹15/kg</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem;">
+                        <span style="color: var(--text-muted);">Aluminum</span>
+                        <span style="font-weight: 700; color: var(--text);">₹95/kg</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                        <span style="color: var(--text-muted);">Glass Bottles</span>
+                        <span style="font-weight: 700; color: var(--text);">₹2/unit</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" style="flex: 2; height: 45px; font-size: 0.9rem;"><i
+                            class="fas fa-phone"></i> Call</button>
+                    <button class="btn btn-outline" style="flex: 1; height: 45px;"><i
+                            class="fas fa-map-location-dot"></i></button>
+                </div>
+            </div>
+
+            <!-- Dealer 3 (Join CTA) -->
+            <div class="card"
+                style="border: 2px dashed var(--glass-border); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.5rem; padding: 2rem;">
+                <div
+                    style="width: 70px; height: 70px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-plus" style="font-size: 1.5rem; color: var(--primary);"></i>
+                </div>
+                <div>
+                    <h3 style="margin-bottom: 10px; font-size: 1.1rem;">Are you a Scrap Dealer?</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Join 15+ dealers in the city today.</p>
+                </div>
+                <button class="btn btn-outline" style="min-width: 150px; height: 40px; font-size: 0.85rem;">Register
+                    Outlet</button>
+            </div>
+        </div>
+    </main>
+
+    <footer
+        style="padding: 6rem 0; border-top: 1px solid var(--glass-border); text-align: center; margin-top: 4rem; padding-bottom: 150px;">
+        <div class="logo" style="margin-bottom: 2rem; font-size: 1.4rem;" data-t="brand">CLEAN CITY</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2024 Clean City Marketplace. Developed for
+            Municipalities by
+            Antigravity.</p>
+    </footer>
+    <script>
+        // Dev: disable SW on localhost
+        if ('serviceWorker' in navigator && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.getRegistrations().then((registrations) => {
+                registrations.forEach((registration) => registration.unregister());
+            });
+            if ('caches' in window) {
+                caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+
+</html>

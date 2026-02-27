@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <a href="my-reports.html" data-t="nav_reports">My Reports</a>
+                <a href="leaderboard.html" data-t="nav_rankings">Rankings</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="welcome-bloom container animate-up">
+        <div class="welcome-copy">
+            <h1 data-t="welcome_title">Welcome to Clean City</h1>
+            <p data-t="welcome_subtitle">Nature-first civic platform for cleaner streets.</p>
+        </div>
+        <div class="nature-stage" aria-hidden="true">
+            <div class="sun-orb"></div>
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+
+            <!-- Lush Forest Layer -->
+            <div class="forest-world">
+                <div class="forest-background"></div>
+                <div class="forest-middle"></div>
+
+                <!-- Multiple Animated Trees -->
+                <div class="main-tree t1">
+                    <div class="trunk"></div>
+                    <div class="canopy">
+                        <div class="leaf-blob b1"></div>
+                        <div class="leaf-blob b2"></div>
+                        <div class="leaf-blob b3"></div>
+                    </div>
+                </div>
+                <div class="main-tree t2">
+                    <div class="trunk"></div>
+                    <div class="canopy">
+                        <div class="leaf-blob b1"></div>
+                        <div class="leaf-blob b2"></div>
+                    </div>
+                </div>
+                <div class="main-tree t3">
+                    <div class="trunk"></div>
+                    <div class="canopy">
+                        <div class="leaf-blob b2"></div>
+                        <div class="leaf-blob b3"></div>
+                    </div>
+                </div>
+                <div class="main-tree t4">
+                    <div class="trunk"></div>
+                    <div class="canopy">
+                        <div class="leaf-blob b1"></div>
+                        <div class="leaf-blob b3"></div>
+                    </div>
+                </div>
+
+                <!-- Nature Sprinkles -->
+                <div class="nature-sprinkle s1"></div>
+                <div class="nature-sprinkle s2"></div>
+                <div class="nature-sprinkle s3"></div>
+            </div>
+        </div>
+    </section>
+
+    <header class="hero container animate-up" style="padding-top: 140px; padding-bottom: 60px; text-align: center;">
+        <div style="display: flex; gap: 1.5rem; align-items: stretch; flex-wrap: wrap; margin-bottom: 4rem;">
+            <!-- User Status Card -->
+            <div class="card"
+                style="flex: 1.5; text-align: left; display: flex; gap: 1rem; align-items: center; min-width: 240px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(45, 212, 191, 0.1));">
+                <div style="position: relative;">
+                    <div
+                        style="width: 100px; height: 100px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 2.5rem;">
+                        👤
+                    </div>
+                </div>
+                <div>
+                    <h2 style="font-size: 1.8rem; margin-bottom: 5px;">Citizen <span
+                            style="color: var(--primary);">Impact</span></h2>
+                    <div style="display: flex; gap: 10px; margin-bottom: 15px;" id="badge-container">
+                        <!-- Badges will populate here -->
+                        <span class="badge-premium">New Member</span>
+                    </div>
+                    <div style="display: flex; gap: 20px;">
+                        <div>
+                            <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);"
+                                id="dashboard-points">--</div>
+                            <small
+                                style="color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">Karma
+                                Points</small>
+                        </div>
+                        <div style="width: 1px; background: var(--glass-border);"></div>
+                        <div>
+                            <div style="font-size: 1.5rem; font-weight: 800; color: var(--secondary);"
+                                id="dashboard-rank">#--</div>
+                            <small
+                                style="color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; font-weight: 700;">City
+                                Rank</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Card -->
+            <div class="card"
+                style="flex: 1; min-width: 240px; display: flex; flex-direction: column; justify-content: center;">
+                <h3 style="margin-bottom: 1rem;">Have something to report?</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Snap a photo of waste
+                    hotspots and help our city breathe.</p>
+                <a href="report.html" class="btn btn-primary" style="width: 100%; border-radius: 12px; height: 55px;">
+                    <i class="fas fa-camera"></i> Report Now
+                </a>
+            </div>
+        </div>
+
+        <div style="text-align: left; margin-bottom: 2rem;">
+            <h2>City <span style="color: var(--primary);">Intelligence</span> Services</h2>
+        </div>
+    </header>
+
+    <section id="features" class="container features-grid" style="padding-bottom: 100px;">
+        <a href="report.html" class="card">
+            <i class="fas fa-camera-retro" style="font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">Reporting 2.0</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Smart photo reports with precise GPS tagging and
+                instant municipal notification.</p>
+        </a>
+        <a href="scanner.html" class="card">
+            <i class="fas fa-microchip" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">AI Waste Scanner</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Identify recyclables instantly using neural
+                networks. Know what to sell and where.</p>
+        </a>
+        <a href="tracking.html" class="card">
+            <i class="fas fa-satellite-dish" style="font-size: 2rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">Fleet Intelligence</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Real-time location of disposal vehicles. Get
+                notified when they enter your street.</p>
+        </a>
+        <a href="dust-voting.html" class="card">
+            <i class="fas fa-road" style="font-size: 2rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">Dust-Road Voting</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Vote for your street to be prioritized for
+                maintenance by ward offices.</p>
+        </a>
+        <a href="marketplace.html" class="card">
+            <i class="fas fa-recycle" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">Recycle Market</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Direct scrap dealer directory. Sell your waste and
+                track recycling profits.</p>
+        </a>
+        <a href="leaderboard.html" class="card">
+            <i class="fas fa-chart-line" style="font-size: 2rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">City-Wide Rankings</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Comparative analytics and cleanliness leaderboard
+                for all districts.</p>
+        </a>
+        <a href="events.html" class="card">
+            <i class="fas fa-hands-helping"
+                style="font-size: 2rem; color: var(--secondary); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">Citizen Impact</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Join cleanup and plantation drives, earn community
+                points, and track your volunteer impact.</p>
+        </a>
+        <a href="admin.html" class="card" style="border-color: var(--accent);">
+            <i class="fas fa-user-shield" style="font-size: 2rem; color: var(--accent); margin-bottom: 1.5rem;"></i>
+            <h3 style="margin-bottom: 1rem;">Admin Portal</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Internal municipal dashboard for monitoring
+                city-wide operation health.</p>
+        </a>
+    </section>
+
+    <footer
+        style="padding: 6rem 0; border-top: 1px solid var(--glass-border); text-align: center; margin-top: 4rem; padding-bottom: 10rem;">
+        <div class="logo" style="margin-bottom: 2rem; font-size: 1.4rem;" data-t="brand">CLEAN CITY</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Official Municipal Service Dashboard</p>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Using a small delay to ensure script.js globals are initialized if needed
+            setTimeout(() => {
+                try {
+                    const points = parseInt(localStorage.getItem("userPoints") || "0");
+                    const pointsDisplay = document.getElementById('dashboard-points');
+                    if (pointsDisplay) pointsDisplay.innerText = points > 0 ? points : '--';
+
+                    const badgeContainer = document.getElementById('badge-container');
+                    if (badgeContainer && typeof getUserBadges === 'function') {
+                        const badges = getUserBadges();
+                        if (badges.length > 0) {
+                            badgeContainer.innerHTML = badges.map(b => `<span class="badge-premium">${b.icon} ${b.name}</span>`).join('');
+                        } else {
+                            badgeContainer.innerHTML = '<span class="badge-premium">New Citizen</span>';
+                        }
+                    }
+                } catch (e) {
+                    console.error("Dashboard Init Error:", e);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

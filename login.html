@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem;">
+    <div class="card animate-up" style="max-width: 450px; width: 100%; padding: 3rem; text-align: center;">
+        <a href="index.html" class="logo"
+            style="display: block; margin-bottom: 2.5rem; font-size: 2rem; text-decoration: none;">CLEAN CITY</a>
+
+        <h2 style="margin-bottom: 0.5rem;">Welcome Back</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Secure access to your citizen dashboard.</p>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label>Mobile / Email</label>
+                <input type="text" placeholder="Enter your credentials" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1rem;">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+            <div style="text-align: right; margin-bottom: 2rem;">
+                <a href="#"
+                    style="color: var(--primary); font-size: 0.85rem; text-decoration: none; font-weight: 600;">Forgot
+                    Password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; height: 55px; border-radius: 12px; font-size: 1rem;">Sign In</button>
+        </form>
+
+        <div style="margin: 2.5rem 0; display: flex; align-items: center; gap: 15px;">
+            <div style="flex: 1; height: 1px; background: var(--glass-border);"></div>
+            <span
+                style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Or
+                continue with</span>
+            <div style="flex: 1; height: 1px; background: var(--glass-border);"></div>
+        </div>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 2.5rem;">
+            <button class="btn btn-outline" style="flex: 1; height: 50px; border-radius: 12px;"><i
+                    class="fab fa-google"></i></button>
+            <button class="btn btn-outline" style="flex: 1; height: 50px; border-radius: 12px;"><i
+                    class="fab fa-apple"></i></button>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.9rem;">Not a member? <a href="#"
+                style="color: var(--primary); text-decoration: none; font-weight: 600;">Register Now</a></p>
+    </div>
+
+        <script>
+        // Dev: disable SW on localhost
+        if ('serviceWorker' in navigator && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+            navigator.serviceWorker.getRegistrations().then((registrations) => {
+                registrations.forEach((registration) => registration.unregister());
+            });
+            if ('caches' in window) {
+                caches.keys().then((keys) => keys.forEach((key) => caches.delete(key)));
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('login-form').onsubmit = (e) => {
+            e.preventDefault();
+            window.location.href = 'index.html';
+        };
+    </script>
+</body>
+
+</html>
+

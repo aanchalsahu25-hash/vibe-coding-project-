@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox - Clean City Messages</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .inbox-container {
+            max-width: 600px;
+            margin: 120px auto 50px;
+        }
+
+        .msg-card {
+            background: var(--nav-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            transition: 0.3s;
+        }
+
+        .msg-card:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .sender-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .msg-meta {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .empty-inbox {
+            text-align: center;
+            padding: 4rem 1rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn"><i class="fas fa-arrow-left"></i></button>
+                <a href="index.html" class="logo">My Inbox</a>
+            </div>
+            <div class="nav-links">
+                <a href="community.html">Feed</a>
+                <button onclick="toggleSettings()" class="settings-btn"><i class="fas fa-cog"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="inbox-container" id="msg-list">
+            <!-- Messages load here -->
+            <div class="empty-inbox">
+                <i class="fas fa-envelope-open fa-3x" style="margin-bottom:1rem;"></i>
+                <p>Your inbox is quiet. Connect with others in the Community!</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            loadMessages();
+        });
+
+        function loadMessages() {
+            const list = document.getElementById('msg-list');
+            const userEmail = localStorage.getItem("userEmail") || "";
+            const msgs = JSON.parse(localStorage.getItem("direct_messages")) || [];
+
+            // Filter messages where user is receiver
+            const myMsgs = msgs.filter(m => m.receiver === userEmail || m.receiver.startsWith("Official"));
+
+            if (myMsgs.length === 0) return;
+
+            list.innerHTML = "";
+            myMsgs.slice().reverse().forEach(m => {
+                const date = new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const card = `
+                    <div class="msg-card animate-up">
+                        <div class="sender-icon"><i class="fas fa-user"></i></div>
+                        <div style="flex:1;">
+                            <div class="msg-meta">
+                                <strong style="font-size:0.9rem;">From: ${m.sender}</strong>
+                                <small style="opacity:0.5;">${date}</small>
+                            </div>
+                            <p style="font-size:0.95rem; color: var(--text-muted);">${m.text}</p>
+                        </div>
+                    </div>
+                `;
+                list.insertAdjacentHTML('beforeend', card);
+            });
+        }
+    </script>
+</body>
+
+</html>

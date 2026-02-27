@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn" title="Go Back">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <a href="index.html" class="logo" data-t="brand">CLEAN CITY</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" data-t="nav_home">Dashboard</a>
+                <a href="report.html">Report Waste</a>
+                <button onclick="toggleSettings()"
+                    style="background: none; border: none; color: var(--text); cursor: pointer; font-size: 1.1rem; margin-left: 15px; display: flex; align-items: center; opacity: 0.7; transition: 0.3s;"
+                    onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container animate-up" style="padding-top: 140px; padding-bottom: 100px;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 1rem;">City <span
+                    style="color: var(--primary);">Rankings</span></h1>
+            <p style="color: var(--text-muted);">Competition brews cleanliness. See how your ward and fellow citizens
+                are performing.</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card"
+            style="margin-bottom: 3rem; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <i class="fas fa-filter" style="color: var(--primary);"></i>
+                <span style="font-weight: 700;">Filter By:</span>
+                <select id="leaderboard-filter" onchange="renderLeaderboards()"
+                    style="padding: 8px 15px; border-radius: 10px; width: 200px;">
+                    <option value="wards">Ward Rankings</option>
+                    <option value="users">Top Contributors</option>
+                </select>
+            </div>
+            <div id="cleanest-ward"
+                style="background: rgba(45, 212, 191, 0.1); color: var(--secondary); padding: 10px 20px; border-radius: 12px; font-weight: 800; border: 1px solid var(--secondary);">
+                âœ¨ Cleanest Ward: <span id="top-ward-name">Ward 1</span>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+            <div>
+                <div id="ranking-list">
+                    <!-- Dynamic Ranking Items -->
+                </div>
+            </div>
+
+            <!-- Side Card: My Contribution -->
+            <div>
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(45, 212, 191, 0.1)); position: sticky; top: 120px;">
+                    <h3 style="margin-bottom: 1.5rem;">Your Stats</h3>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                        <div style="font-size: 3rem; font-weight: 900; color: var(--primary);" id="stat-points">0</div>
+                        <div style="color: var(--text-muted); font-size: 0.8rem; line-height: 1.2;">TOTAL<br>POINTS
+                        </div>
+                    </div>
+                    <div id="my-badges" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem;">
+                        <!-- Badges populate here -->
+                    </div>
+                    <button onclick="location.href='report.html'" class="btn btn-primary" style="width: 100%;">Earn More
+                        Points</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            renderLeaderboards();
+            updateMyStats();
+        });
+
+        function updateMyStats() {
+            const points = localStorage.getItem("userPoints") || "0";
+            document.getElementById('stat-points').innerText = points;
+
+            const badges = getUserBadges();
+            const badgeBox = document.getElementById('my-badges');
+            badgeBox.innerHTML = badges.map(b => `<span class="badge-premium" title="${b.name}">${b.icon}</span>`).join('') || "<small>No badges yet</small>";
+        }
+
+        function renderLeaderboards() {
+            const type = document.getElementById('leaderboard-filter').value;
+            const list = document.getElementById('ranking-list');
+            const reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+            let html = "";
+            if (type === "wards") {
+                const wards = [
+                    { name: "Ward 1 (Central Market)", pts: 1200 + reports.filter(r => r.ward === "Ward 1" && r.status === "Resolved").length * 100 },
+                    { name: "Ward 2 (Civil Lines)", pts: 950 + reports.filter(r => r.ward === "Ward 2" && r.status === "Resolved").length * 100 },
+                    { name: "Ward 3 (Hospital Road)", pts: 840 + reports.filter(r => r.ward === "Ward 3" && r.status === "Resolved").length * 100 },
+                    { name: "Ward 4 (Bus Stand)", pts: 720 + reports.filter(r => r.ward === "Ward 4" && r.status === "Resolved").length * 100 },
+                    { name: "Ward 5 (Railway Station)", pts: 650 + reports.filter(r => r.ward === "Ward 5" && r.status === "Resolved").length * 100 }
+                ];
+
+                wards.sort((a, b) => b.pts - a.pts).forEach((w, i) => {
+                    const medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : "📍"));
+                    if (i === 0) document.getElementById('top-ward-name').innerText = w.name.split(' (')[0];
+
+                    html += `
+                        <div class="card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="font-size: 1.5rem;">${medal}</div>
+                                <div>
+                                    <h4 style="margin-bottom: 2px;">${w.name}</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.75rem;">Resolution Rate: ${Math.floor(Math.random() * 20 + 80)}%</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 800; font-size: 1.2rem; color: var(--primary);">${w.pts}</div>
+                                <small style="color: var(--text-muted);">Points</small>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                // User focus
+                const users = [
+                    { name: "You", pts: parseInt(localStorage.getItem("userPoints") || "0"), me: true },
+                    { name: "Rahul S.", pts: 1450 },
+                    { name: "Anita K.", pts: 1280 },
+                    { name: "Suresh P.", pts: 1100 },
+                    { name: "Geeta M.", pts: 950 }
+                ];
+
+                users.sort((a, b) => b.pts - a.pts).forEach((u, i) => {
+                    html += `
+                        <div class="card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; ${u.me ? 'border-color: var(--primary);' : ''}">
+                            <div style="display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="font-weight: 900; color: var(--text-muted); width: 25px;">#${i + 1}</div>
+                                <div style="width: 45px; height: 45px; background: var(--surface); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">${u.me ? '👤' : '👥'}</div>
+                                <div>
+                                    <h4 style="margin-bottom: 2px;">${u.name} ${u.me ? '<span class="badge-premium">YOU</span>' : ''}</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.75rem;">District Champion</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-weight: 800; font-size: 1.2rem; color: var(--secondary);">${u.pts}</div>
+                                <small style="color: var(--text-muted);">Points</small>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            list.innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

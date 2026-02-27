@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Feed - Clean City</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .feed-container {
+            max-width: 600px;
+            /* Reduced from 700 */
+            margin: 100px auto 50px;
+        }
+
+        .post-card {
+            background: var(--nav-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            /* Reduced from 28 */
+            padding: 1.2rem;
+            /* Reduced from 1.5 */
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+        }
+
+        .avatar {
+            width: 38px;
+            /* Reduced from 45 */
+            height: 38px;
+            border-radius: 50%;
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            border: 1px solid var(--primary);
+        }
+
+        .post-content p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .post-content img {
+            width: 100%;
+            border-radius: 12px;
+            /* Reduced from 20 */
+            margin: 0.8rem 0;
+            border: 1px solid var(--glass-border);
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.3s;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .comments-section {
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            display: none;
+        }
+
+        .comment {
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comment-input-wrap {
+            display: flex;
+            gap: 8px;
+            margin-top: 0.8rem;
+        }
+
+        .comment-input-wrap input {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 0.85rem;
+        }
+
+        /* DM Modal */
+        .dm-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .dm-box {
+            background: var(--nav-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 400px;
+            backdrop-filter: blur(40px);
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="nav-left">
+                <button onclick="goBack()" class="back-btn"><i class="fas fa-arrow-left"></i></button>
+                <a href="index.html" class="logo">Community</a>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="my-reports.html">My Reports</a>
+                <button onclick="toggleSettings()" class="settings-btn"><i class="fas fa-cog"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="feed-container" id="community-feed">
+            <!-- Posts will load here -->
+            <div style="text-align: center; color: var(--text-muted); padding: 3rem;">
+                <i class="fas fa-spinner fa-spin fa-2x"></i>
+                <p style="margin-top: 1rem;">Loading Feed...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- DM Modal -->
+    <div class="dm-modal" id="dm-modal">
+        <div class="dm-box">
+            <h3 id="dm-title" style="font-size: 1.2rem;">Message User</h3>
+            <textarea id="dm-text" placeholder="Type your message here..."
+                style="width: 100%; height: 100px; background: var(--surface); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px; color: var(--text); margin: 1.2rem 0; font-family: inherit; font-size: 0.9rem;"></textarea>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-outline" style="flex: 1; height: 45px; font-size: 0.9rem;"
+                    onclick="closeDM()">Cancel</button>
+                <button class="btn btn-primary" style="flex: 1.5; height: 45px; font-size: 0.9rem;"
+                    onclick="sendDM()">Send DM</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        let currentReceiver = "";
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            await loadFeed();
+        });
+
+        async function loadFeed() {
+            const reports = await AppDB.getReports();
+            const feed = document.getElementById('community-feed');
+            feed.innerHTML = "";
+
+            if (reports.length === 0) {
+                feed.innerHTML = `<div style="text-align:center; padding: 4rem; color: var(--text-muted);">No reports to show yet. Be the first!</div>`;
+                return;
+            }
+
+            reports.slice().reverse().forEach(report => {
+                const card = document.createElement('div');
+                card.className = "post-card animate-up";
+                card.innerHTML = `
+                    <div class="user-info">
+                        <div class="avatar">👤</div>
+                        <div>
+                            <h4 style="margin:0; font-size: 0.95rem;">Citizen Reporter</h4>
+                            <p style="font-size:0.75rem; color:var(--text-muted);">${report.date} • ${report.ward || report.area || 'Unknown'}</p>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>${report.description}</p>
+                        ${report.image ? `<img src="${report.image}" loading="lazy">` : ''}
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 0.5rem;">
+                            <span class="status-pill" style="font-size:0.65rem; padding: 4px 10px;">${report.status}</span>
+                            <small style="opacity:0.6; font-size: 0.7rem;">Ticket: #CC-${report.id.slice(-4)}</small>
+                        </div>
+                    </div>
+                    <div class="action-bar">
+                        <button class="action-btn" onclick="toggleComments('${report.id}')">
+                            <i class="far fa-comment"></i> Comment
+                        </button>
+                        <button class="action-btn" onclick="openDM('Official_${report.ward || report.area}')">
+                            <i class="far fa-paper-plane"></i> Message
+                        </button>
+                    </div>
+                    <div class="comments-section" id="comments-${report.id}">
+                        <div id="comment-list-${report.id}">
+                            ${(report.comments || []).map(c => `
+                                <div class="comment">
+                                    <strong>${c.user}:</strong> ${c.text}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="comment-input-wrap">
+                            <input type="text" id="input-${report.id}" placeholder="Write help message...">
+                            <button class="btn btn-primary" onclick="postComment('${report.id}')" style="padding:6px 12px; font-size:0.75rem;">Post</button>
+                        </div>
+                    </div>
+                `;
+                feed.appendChild(card);
+            });
+        }
+
+        function toggleComments(id) {
+            const section = document.getElementById(`comments-${id}`);
+            section.style.display = section.style.display === 'block' ? 'none' : 'block';
+        }
+
+        async function postComment(id) {
+            const input = document.getElementById(`input-${id}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const name = localStorage.getItem("userName") || "Citizen";
+            await AppDB.addComment(id, { text, user: name });
+
+            input.value = "";
+            const list = document.getElementById(`comment-list-${id}`);
+            list.insertAdjacentHTML('beforeend', `<div class="comment"><strong>You:</strong> ${text}</div>`);
+            showNotification("Comment Added", "Shared with community.");
+        }
+
+        function openDM(userId) {
+            currentReceiver = userId;
+            document.getElementById('dm-title').innerText = `Message: Municipal Team`;
+            document.getElementById('dm-modal').style.display = 'flex';
+        }
+
+        function closeDM() {
+            document.getElementById('dm-modal').style.display = 'none';
+        }
+
+        async function sendDM() {
+            const text = document.getElementById('dm-text').value.trim();
+            if (!text) return;
+
+            await AppDB.sendMessage(currentReceiver, text);
+            showNotification("Message Sent", `DM sent to ${currentReceiver}`);
+            document.getElementById('dm-text').value = "";
+            closeDM();
+        }
+    </script>
+</body>
+
+</html>
